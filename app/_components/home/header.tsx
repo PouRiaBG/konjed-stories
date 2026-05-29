@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { navItems } from "./data";
+import { supportConfig } from "../../_lib/support";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -31,6 +33,12 @@ export function Header() {
             </li>
           ))}
         </ul>
+        <Link
+          href={supportConfig.href}
+          className="hidden rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground shadow-sm transition hover:bg-foreground md:inline-flex"
+        >
+          Support
+        </Link>
         <button
           type="button"
           className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-sm transition hover:border-foreground md:hidden"
@@ -77,6 +85,15 @@ export function Header() {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link
+                  href={supportConfig.href}
+                  className="mt-1 block rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground transition hover:bg-foreground"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Support
+                </Link>
+              </li>
             </ul>
           </div>
         ) : null}

@@ -6,6 +6,7 @@ import { Header } from "./_components/home/header";
 import { HeroSection } from "./_components/home/hero-section";
 import { SeoStorySection } from "./_components/home/seo-story-section";
 import { SignatureSection } from "./_components/home/signature-section";
+import { SupportSection } from "./_components/home/support-section";
 import { faqs, galleryImages } from "./_components/home/data";
 import { absoluteUrl, seoKeywords, siteConfig } from "./_lib/site";
 
@@ -89,6 +90,7 @@ export default function Home() {
       <AboutSection />
       <SignatureSection />
       <GallerySection />
+      <SupportSection />
       <SeoStorySection />
       <FunFactsSection />
       <Footer />

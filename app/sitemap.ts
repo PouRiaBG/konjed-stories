@@ -22,5 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       images: sitemapImages.map((image) => absoluteUrl(image)),
     },
+    {
+      url: absoluteUrl("/support"),
+      lastModified: siteConfig.lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+      images: [absoluteUrl(siteConfig.ogImage)],
+    },
   ];
 }
