@@ -2,14 +2,18 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl, siteConfig } from "./_lib/site";
 
 const sitemapImages = [
-  "/images/konjed-hero.webp",
-  "/images/konjed-about.webp",
-  "/images/IMG_7836.webp",
-  "/images/IMG_6767.webp",
-  "/images/IMG_6761.webp",
-  "/images/IMG_8863.webp",
-  "/images/IMG_7944.webp",
-  "/images/IMG_6782.webp",
+  "/images/Konjed-images/IMG_5171.webp",
+  "/images/Konjed-images/IMG_5186.webp",
+  "/images/Konjed-images/IMG_5158.webp",
+  "/images/Konjed-images/IMG_5170.webp",
+  "/images/Konjed-images/IMG_5202.webp",
+  "/images/Konjed-images/IMG_5201.webp",
+  "/images/Konjed-images/IMG_7836.webp",
+  "/images/Konjed-images/IMG_6767.webp",
+  "/images/Konjed-images/IMG_6761.webp",
+  "/images/Konjed-images/IMG_8863.webp",
+  "/images/Konjed-images/IMG_7944.webp",
+  "/images/Konjed-images/IMG_6782.webp",
   "/images/Konjed-images/IMG_5647.webp",
 ];
 

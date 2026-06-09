@@ -1,6 +1,28 @@
 import Image from "next/image";
 import { quickFacts } from "./data";
 
+function QuickFactsList({ className = "" }: { className?: string }) {
+  return (
+    <dl
+      className={`grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-3 ${className}`}
+    >
+      {quickFacts.map((fact) => (
+        <div
+          key={fact.label}
+          className="rounded-lg border border-border bg-card/60 p-4 shadow-sm sm:border-l sm:bg-transparent sm:shadow-none"
+        >
+          <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            {fact.label}
+          </dt>
+          <dd className="mt-1 text-sm font-semibold text-foreground">
+            {fact.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export function HeroSection() {
   return (
     <section
@@ -36,32 +58,19 @@ export function HeroSection() {
               Read His Story
             </a>
           </div>
-          <dl className="mt-10 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-3">
-            {quickFacts.map((fact) => (
-              <div
-                key={fact.label}
-                className="rounded-lg border border-border bg-card/60 p-4 shadow-sm sm:border-l sm:bg-transparent sm:shadow-none"
-              >
-                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                  {fact.label}
-                </dt>
-                <dd className="mt-1 text-sm font-semibold text-foreground">
-                  {fact.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <QuickFactsList className="mt-10 hidden md:grid" />
         </div>
         <div className="relative">
           <div className="absolute -inset-3 -z-10 rounded-[2rem] border border-card/70 bg-card/40" />
           <div className="photo-shell aspect-[4/5] rounded-[1.75rem] shadow-2xl md:aspect-[5/6]">
             <Image
-              src="/images/Konjed-images/IMG_5647.webp"
-              alt="Konjed the cream British Shorthair cat loafing on a patterned rug"
+              src="/images/Konjed-images/IMG_5171.webp"
+              alt="Konjed the cream British Shorthair cat loafing on a woven chair"
               fill
-              priority
+              fetchPriority="high"
+              loading="eager"
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="photo-polish object-cover object-[50%_52%]"
+              className="photo-polish object-cover object-[52%_48%]"
             />
           </div>
           <div className="absolute bottom-5 left-5 right-5 rounded-lg border border-card/70 bg-card/90 p-4 shadow-lg backdrop-blur">
@@ -69,10 +78,11 @@ export function HeroSection() {
               Current specialty
             </p>
             <p className="mt-1 text-sm font-semibold text-foreground">
-              Loafing on the rug with excellent calm.
+              Holding court from the woven chair.
             </p>
           </div>
         </div>
+        <QuickFactsList className="-mt-4 md:hidden" />
       </div>
     </section>
   );

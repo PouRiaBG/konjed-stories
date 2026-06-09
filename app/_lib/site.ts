@@ -36,7 +36,7 @@ export const siteConfig = {
   description:
     "Meet Konjed, a cream British Shorthair cat from Tehran, with cozy cat photos, quiet pet stories, and calm everyday British cat moments.",
   url: siteUrl,
-  ogImage: "/images/Konjed-images/IMG_5647.webp",
+  ogImage: "/images/Konjed-images/IMG_5171.webp",
   locale: "en_US",
-  lastModified: "2026-05-07",
+  lastModified: "2026-06-08",
 };

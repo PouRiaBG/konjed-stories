@@ -9,11 +9,11 @@ export function AboutSection() {
             <div className="absolute -left-4 -top-4 h-24 w-24 border-l border-t border-clay/60" />
             <div className="photo-shell aspect-[4/5] rounded-[1.25rem] shadow-xl">
               <Image
-                src="/images/konjed-about.webp"
-                alt="Konjed the British Shorthair cat by a window in Tehran"
+                src="/images/Konjed-images/IMG_5186.webp"
+                alt="Konjed the British Shorthair cat watching a green garden from a window"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="photo-polish object-cover object-[50%_52%]"
+                className="photo-polish object-cover object-[52%_54%]"
               />
             </div>
           </div>
@@ -29,7 +29,7 @@ export function AboutSection() {
               meets him.
             </p>
             <p className="text-base leading-relaxed text-muted-foreground">
-              Whether he&apos;s lounging by the window watching the city skyline
+              Whether he&apos;s lounging by the window watching the garden light
               or playfully stretching on his favorite rug, Konjed brings warmth
               and charm to every cat photo and everyday pet story.
             </p>

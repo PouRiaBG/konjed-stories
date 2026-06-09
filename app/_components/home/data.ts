@@ -6,34 +6,57 @@ export const quickFacts = [
   { label: "Eyes", value: "Blue-green" },
 ];
 
+const newGalleryImages = [
+  {
+    src: "/images/Konjed-images/IMG_5171.webp",
+    alt: "Konjed the cream British Shorthair cat loafing on a woven chair",
+    caption: "Woven throne",
+  },
+  {
+    src: "/images/Konjed-images/IMG_5186.webp",
+    alt: "Konjed watching a green garden view from a bright window",
+    caption: "Garden watch",
+  },
+  {
+    src: "/images/Konjed-images/IMG_5158.webp",
+    alt: "Konjed sleeping softly on a vivid red blanket",
+    caption: "Red blanket nap",
+  },
+  {
+    src: "/images/Konjed-images/IMG_5170.webp",
+    alt: "Konjed resting on a woven chair with bright curious eyes",
+    caption: "Chair loaf",
+  },
+  {
+    src: "/images/Konjed-images/IMG_5202.webp",
+    alt: "Konjed studying his reflection beside a red couch",
+    caption: "Mirror study",
+  },
+  {
+    src: "/images/Konjed-images/IMG_5201.webp",
+    alt: "Konjed sitting calmly indoors beside a speaker",
+    caption: "Little listener",
+  },
+];
+
 const originalGalleryImages = [
   {
-    src: "/images/IMG_7836.webp",
+    src: "/images/Konjed-images/IMG_7836.webp",
     alt: "Konjed the cream British Shorthair cat relaxing on a desk",
     caption: "Desk lounge",
   },
   {
-    src: "/images/IMG_6767.webp",
-    alt: "Konjed the British Shorthair cat resting under a chair",
-    caption: "Undercover pause",
-  },
-  {
-    src: "/images/IMG_6761.webp",
-    alt: "Cream British Shorthair cat Konjed stretching",
-    caption: "Slow stretch",
-  },
-  {
-    src: "/images/IMG_8863.webp",
+    src: "/images/Konjed-images/IMG_8863.webp",
     alt: "Konjed, a cream British cat, relaxing on a couch",
     caption: "Soft couch hour",
   },
   {
-    src: "/images/IMG_7944.webp",
+    src: "/images/Konjed-images/IMG_7944.webp",
     alt: "Portrait of Konjed the British Shorthair cat",
     caption: "Portrait mood",
   },
   {
-    src: "/images/IMG_6782.webp",
+    src: "/images/Konjed-images/IMG_6782.webp",
     alt: "Konjed the Tehran cat watching from a window",
     caption: "Window watch",
   },
@@ -137,7 +160,11 @@ const konjedGalleryImages = [
   },
 ];
 
-export const galleryImages = [...originalGalleryImages, ...konjedGalleryImages];
+export const galleryImages = [
+  ...newGalleryImages,
+  ...originalGalleryImages,
+  ...konjedGalleryImages,
+];
 
 export const signatureMoments = [
   {
