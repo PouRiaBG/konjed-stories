@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Footer } from "../_components/home/footer";
-import { supportConfig } from "../_lib/support";
-import { siteConfig } from "../_lib/site";
+import { supportConfig } from "../../lib/support";
+import { siteConfig } from "../../lib/site";
 import { CopyAddressButton } from "./copy-address-button";
+import { Footer } from "@/src/components/Footer";
 
 export const metadata: Metadata = {
   title: "Support Konjed",

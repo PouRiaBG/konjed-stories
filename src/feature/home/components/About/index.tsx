@@ -7,7 +7,7 @@ export function AboutSection() {
         <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[0.95fr_1.05fr] lg:gap-20">
           <div className="relative">
             <div className="absolute -left-4 -top-4 h-24 w-24 border-l border-t border-clay/60" />
-            <div className="photo-shell aspect-[4/5] rounded-[1.25rem] shadow-xl">
+            <div className="photo-shell aspect-4/5 rounded-[1.25rem] shadow-xl">
               <Image
                 src="/images/Konjed-images/IMG_5186.webp"
                 alt="Konjed the British Shorthair cat watching a green garden from a window"

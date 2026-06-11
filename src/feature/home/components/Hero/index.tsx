@@ -1,5 +1,5 @@
+import { quickFacts } from "@/src/constants";
 import Image from "next/image";
-import { quickFacts } from "./data";
 
 function QuickFactsList({ className = "" }: { className?: string }) {
   return (

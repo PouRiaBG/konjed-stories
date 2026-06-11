@@ -1,14 +1,11 @@
-import { AboutSection } from "./_components/home/about-section";
-import { Footer } from "./_components/home/footer";
-import { FunFactsSection } from "./_components/home/fun-facts-section";
-import { GallerySection } from "./_components/home/gallery-section";
-import { Header } from "./_components/home/header";
-import { HeroSection } from "./_components/home/hero-section";
-import { SeoStorySection } from "./_components/home/seo-story-section";
-import { SignatureSection } from "./_components/home/signature-section";
-import { SupportSection } from "./_components/home/support-section";
-import { faqs, galleryImages } from "./_components/home/data";
-import { absoluteUrl, seoKeywords, siteConfig } from "./_lib/site";
+import { absoluteUrl, seoKeywords, siteConfig } from "@/src/lib/site";
+import { Footer } from "../Footer";
+import { Header } from "../Header";
+import { faqs, galleryImages } from "@/src/constants";
+
+type LayoutProps = {
+  children: React.ReactNode;
+};
 
 const structuredData = [
   {
@@ -76,7 +73,7 @@ const structuredData = [
   },
 ];
 
-export default function Home() {
+export const Layout = ({ children }: LayoutProps) => {
   return (
     <main className="min-h-screen bg-background text-foreground font-sans">
       <script
@@ -86,14 +83,8 @@ export default function Home() {
         }}
       />
       <Header />
-      <HeroSection />
-      <AboutSection />
-      <SignatureSection />
-      <GallerySection />
-      <SupportSection />
-      <SeoStorySection />
-      <FunFactsSection />
+      {children}
       <Footer />
     </main>
   );
-}
+};

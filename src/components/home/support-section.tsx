@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { supportConfig } from "../../_lib/support";
+import { supportConfig } from "../../lib/support";
 
 export function SupportSection() {
   return (
@@ -12,8 +12,8 @@ export function SupportSection() {
               Support Konjed&apos;s next photo story.
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/80">
-              If Konjed made your day a little softer, you can send a small
-              USDT support gift. It helps keep the gallery growing.
+              If Konjed made your day a little softer, you can send a small USDT
+              support gift. It helps keep the gallery growing.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
@@ -49,4 +49,3 @@ export function SupportSection() {
     </section>
   );
 }
-

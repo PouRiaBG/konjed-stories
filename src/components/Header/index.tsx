@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { navItems } from "./data";
-import { supportConfig } from "../../_lib/support";
+import { supportConfig } from "../../lib/support";
+import { navItems } from "@/src/constants";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);

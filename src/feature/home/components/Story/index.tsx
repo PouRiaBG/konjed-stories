@@ -1,4 +1,4 @@
-import { faqs } from "./data";
+import { faqs } from "@/src/constants";
 
 export function SeoStorySection() {
   return (
@@ -16,9 +16,9 @@ export function SeoStorySection() {
           </p>
           <p className="mt-6 border-l-2 border-accent pl-5 text-lg leading-relaxed text-foreground/80">
             The site is built around real cat photography and readable story
-            details, so searches for cat, British cat, cream British
-            Shorthair, and British Shorthair cat all point to content that is
-            actually on the page.
+            details, so searches for cat, British cat, cream British Shorthair,
+            and British Shorthair cat all point to content that is actually on
+            the page.
           </p>
         </div>
 

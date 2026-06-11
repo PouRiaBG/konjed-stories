@@ -1,8 +1,8 @@
 "use client";
 
+import { galleryImages } from "@/src/constants";
 import Image from "next/image";
 import { useState } from "react";
-import { galleryImages } from "./data";
 
 const visibleSlideOffsets = [-1, 0, 1, 2, 3, 4];
 
@@ -81,7 +81,7 @@ export function GallerySection() {
                     className={`photo-polish object-cover transition duration-500 ${
                       isActive
                         ? "scale-100 brightness-95"
-                        : "scale-105 grayscale-[30%] brightness-110"
+                        : "scale-105 grayscale-30 brightness-110"
                     }`}
                   />
                   <span
@@ -97,7 +97,7 @@ export function GallerySection() {
                       <span className="block text-3xl font-bold leading-tight text-balance sm:text-4xl">
                         {image.caption}
                       </span>
-                      <span className="mt-4 block max-w-[30rem] text-sm leading-7 text-white/95 sm:text-base">
+                      <span className="mt-4 block max-w-120 text-sm leading-7 text-white/95 sm:text-base">
                         {image.alt}
                       </span>
                     </span>

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl, siteConfig } from "./_lib/site";
+import { absoluteUrl, siteConfig } from "../lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {

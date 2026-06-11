@@ -1,4 +1,4 @@
-import { signatureMoments } from "./data";
+import { signatureMoments } from "@/src/constants";
 
 export function SignatureSection() {
   return (

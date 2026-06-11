@@ -1,4 +1,4 @@
-import { absoluteUrl, seoKeywords, siteConfig } from "../_lib/site";
+import { absoluteUrl, seoKeywords, siteConfig } from "../../_lib/site";
 
 export const dynamic = "force-static";
 
