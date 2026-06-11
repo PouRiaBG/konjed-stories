@@ -155,7 +155,6 @@ export default function SupportPage() {
           </div>
         </div>
       </section>
-      <Footer />
     </main>
   );
 }
