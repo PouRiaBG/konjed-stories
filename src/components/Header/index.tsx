@@ -11,8 +11,8 @@ export function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 px-4 py-3">
       <nav className="relative mx-auto flex max-w-7xl items-center justify-between rounded-full border border-border/80 bg-card/85 px-4 py-3 shadow-sm backdrop-blur-md">
-        <a
-          href="#home"
+        <Link
+          href="/#home"
           className="flex items-center gap-3 text-lg font-bold tracking-tight text-foreground"
           onClick={() => setIsMenuOpen(false)}
         >
@@ -20,12 +20,12 @@ export function Header() {
             K
           </span>
           <span>Konjed</span>
-        </a>
+        </Link>
         <ul className="hidden list-none items-center gap-1 rounded-full bg-muted/50 p-1 md:flex">
           {navItems.map((item) => (
             <li key={item}>
               <a
-                href={`#${item.toLowerCase()}`}
+                href={`/#${item.toLowerCase()}`}
                 className="rounded-full px-4 py-2 text-sm font-semibold text-muted-foreground transition hover:bg-card hover:text-foreground"
               >
                 {item}
@@ -77,7 +77,7 @@ export function Header() {
               {navItems.map((item) => (
                 <li key={item}>
                   <a
-                    href={`#${item.toLowerCase()}`}
+                    href={`/#${item.toLowerCase()}`}
                     className="block rounded-xl px-4 py-3 text-sm font-semibold text-foreground transition hover:bg-muted"
                     onClick={() => setIsMenuOpen(false)}
                   >
