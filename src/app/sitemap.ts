@@ -18,20 +18,31 @@ const sitemapImages = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const pages: {
+    changeFrequency: "monthly";
+    images: string[];
+    pathname: string;
+    priority: number;
+  }[] = [
     {
-      url: absoluteUrl("/"),
-      lastModified: siteConfig.lastModified,
       changeFrequency: "monthly",
-      priority: 1,
       images: sitemapImages.map((image) => absoluteUrl(image)),
+      pathname: "/",
+      priority: 1,
     },
     {
-      url: absoluteUrl("/support"),
-      lastModified: siteConfig.lastModified,
       changeFrequency: "monthly",
-      priority: 0.7,
       images: [absoluteUrl(siteConfig.ogImage)],
+      pathname: "/support",
+      priority: 0.7,
     },
   ];
+
+  return pages.map((page) => ({
+    url: absoluteUrl(page.pathname),
+    lastModified: siteConfig.lastModified,
+    changeFrequency: page.changeFrequency,
+    priority: page.priority,
+    images: page.images,
+  }));
 }

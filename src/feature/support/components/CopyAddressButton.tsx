@@ -4,14 +4,18 @@ import { useState } from "react";
 
 type CopyAddressButtonProps = {
   address: string;
+  copiedLabel: string;
+  copyLabel: string;
   disabled?: boolean;
 };
 
 export function CopyAddressButton({
   address,
+  copiedLabel,
+  copyLabel,
   disabled = false,
 }: CopyAddressButtonProps) {
-  const [label, setLabel] = useState("Copy address");
+  const [label, setLabel] = useState(copyLabel);
 
   async function copyAddress() {
     if (disabled || !address) {
@@ -19,8 +23,8 @@ export function CopyAddressButton({
     }
 
     await navigator.clipboard.writeText(address);
-    setLabel("Copied");
-    window.setTimeout(() => setLabel("Copy address"), 1800);
+    setLabel(copiedLabel);
+    window.setTimeout(() => setLabel(copyLabel), 1800);
   }
 
   return (
@@ -28,10 +32,9 @@ export function CopyAddressButton({
       type="button"
       disabled={disabled}
       onClick={copyAddress}
-      className="inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-sm transition hover:-translate-y-0.5 hover:bg-foreground disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:hover:translate-y-0 sm:w-auto"
+      className="inline-flex w-full min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-sm font-bold text-accent-foreground shadow-sm transition hover:bg-foreground disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground sm:w-auto"
     >
       {label}
     </button>
   );
 }
-

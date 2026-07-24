@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { absoluteUrl, seoKeywords, siteConfig } from "../lib/site";
-import "./globals.css";
-import { Layout } from "../components/Layout";
+import "@/src/app/globals.css";
+import { Layout } from "@/src/components/Layout";
+import { localeDirections, localeLanguageTags } from "@/src/lib/i18n";
+import { getRequestLocale } from "@/src/lib/request-locale";
+import { absoluteUrl, seoKeywords, siteConfig } from "@/src/lib/site";
+import { getSiteContent } from "@/src/local-apis/getSiteContent";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,10 +33,6 @@ export const metadata: Metadata = {
   publisher: "Konjed Stories",
   alternates: {
     canonical: "/",
-    languages: {
-      en: "/",
-      "x-default": "/",
-    },
   },
   openGraph: {
     title: siteConfig.title,
@@ -45,7 +44,7 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 900,
-        alt: "Konjed, a cream British Shorthair cat from Tehran, loafing on a patterned rug",
+        alt: "Konjed, a cream British Shorthair cat from Dubai, loafing on a patterned rug",
       },
     ],
     locale: siteConfig.locale,
@@ -58,7 +57,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteConfig.ogImage,
-        alt: "Konjed, a cream British Shorthair cat from Tehran, loafing on a patterned rug",
+        alt: "Konjed, a cream British Shorthair cat from Dubai, loafing on a patterned rug",
       },
     ],
   },
@@ -86,18 +85,25 @@ export const metadata: Metadata = {
   category: "pets",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getRequestLocale();
+  const copy = await getSiteContent(locale);
+
   return (
     <html
-      lang="en"
+      data-scroll-behavior="smooth"
+      dir={localeDirections[locale]}
+      lang={localeLanguageTags[locale]}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Layout>{children}</Layout>
+        <Layout copy={copy} locale={locale}>
+          {children}
+        </Layout>
       </body>
     </html>
   );

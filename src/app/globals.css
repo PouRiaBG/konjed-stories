@@ -2,16 +2,16 @@
 
 :root {
   color-scheme: light;
-  --background: #f8f3eb;
-  --foreground: #211c18;
-  --card: #fffdf8;
-  --muted: #e8dfd2;
-  --muted-foreground: #6f6459;
-  --accent: #355746;
+  --background: #f6f7f2;
+  --foreground: #17211d;
+  --card: #ffffff;
+  --muted: #e3ebe5;
+  --muted-foreground: #596963;
+  --accent: #21594f;
   --accent-foreground: #ffffff;
-  --accent-soft: #dce8dd;
-  --clay: #9d6f54;
-  --border: #ded2c2;
+  --accent-soft: #dcece6;
+  --clay: #b45f42;
+  --border: #d6ddd7;
 }
 
 @theme inline {

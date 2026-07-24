@@ -22,8 +22,8 @@ export const seoKeywords = [
   "British Shorthair",
   "cream British Shorthair",
   "cream cat",
-  "Tehran cat",
-  "Iran cat",
+  "Dubai cat",
+  "UAE cat",
   "cat photography",
   "cat photo story",
   "pet stories",
@@ -34,9 +34,9 @@ export const siteConfig = {
   name: "Konjed Stories",
   title: "Konjed Stories | British Shorthair Cat Photos",
   description:
-    "Meet Konjed, a cream British Shorthair cat from Tehran, with cozy cat photos, quiet pet stories, and calm everyday British cat moments.",
+    "Meet Konjed, a cream British Shorthair cat from Dubai, with cozy cat photos, quiet pet stories, and calm everyday British cat moments.",
   url: siteUrl,
   ogImage: "/images/Konjed-images/IMG_5171.webp",
   locale: "en_US",
-  lastModified: "2026-06-08",
+  lastModified: "2026-07-24",
 };

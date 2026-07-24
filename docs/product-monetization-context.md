@@ -10,7 +10,7 @@ The business goal is modest but concrete: create a path to first revenue, even s
 
 ## Current Product Snapshot
 
-Konjed Stories is a polished one-page Next.js site about Konjed, a cream British Shorthair cat from Tehran. The current app is mostly static and content-led:
+Konjed Stories is a polished one-page Next.js site about Konjed, a cream British Shorthair cat from Dubai. The current app is mostly static and content-led:
 
 - Next.js 16.2.4 with App Router, React 19.2.4, Tailwind CSS 4.
 - Main page is `app/page.tsx`.
@@ -28,7 +28,7 @@ The strongest existing assets are:
 
 - Real original photography.
 - A named character with memorable positioning.
-- A niche identity: cream British Shorthair cat in Tehran.
+- A niche identity: cream British Shorthair cat in Dubai.
 - A calm editorial tone that can support wallpapers, collectibles, product recommendations, and social snippets.
 - Technical SEO foundations already in place.
 
@@ -91,10 +91,6 @@ Commercial support job:
 
 When I enjoy Konjed's photos and personality, I want an easy way to support the creator so I can encourage more of it without a big commitment.
 
-Affiliate research job:
-
-When I am setting up a cozy home for my cat, I want recommendations grounded in real use so I can buy something with more confidence.
-
 Digital product job:
 
 When I like Konjed's look, I want a small digital or printable item so I can keep that mood on my phone, desk, or messages.
@@ -105,14 +101,13 @@ Use a small revenue ladder:
 
 1. Support layer: add a "Support Konjed" CTA with Ko-fi or similar. This is the lowest-friction route to first dollars because it requires no inventory and no traffic threshold.
 2. Owned audience layer: add an email/social capture surface. A single page view should be convertible into a future touchpoint.
-3. Affiliate layer: create a "Konjed's Cozy Kit" page with real product categories, affiliate disclosure, and honest notes. Start with products visible or believable from the photo story: rug, grooming brush, cat bed, toys, window perch, scratcher, food bowl, camera/phone photography gear.
-4. Digital product layer: sell a tiny wallpaper pack, printable calendar, sticker sheet, or "Konjed calm desk pack" through Ko-fi Shop or Gumroad. This is better than merch for first validation because fulfillment is immediate.
-5. Print-on-demand layer: test 3 to 5 products only after there is some signal from email clicks, support tips, or wallpaper sales.
-6. Ads layer: defer AdSense until there is meaningful content depth and traffic. Ads are a scale tactic, not the first revenue tactic for a one-page site.
+3. Digital product layer: sell a tiny wallpaper pack, printable calendar, sticker sheet, or "Konjed calm desk pack" through Ko-fi Shop or Gumroad. This is better than merch for first validation because fulfillment is immediate.
+4. Print-on-demand layer: test 3 to 5 products only after there is some signal from email clicks, support tips, or wallpaper sales.
+5. Ads layer: defer AdSense until there is meaningful content depth and traffic. Ads are a scale tactic, not the first revenue tactic for a one-page site.
 
 Opinionated take:
 
-Do not start with generic display ads. The current site probably does not have enough traffic or content depth for ads to matter, and ads would weaken the premium cozy tone. Start with support, affiliate, and digital goods because they can make the first small profit from a small audience.
+Do not start with generic display ads. The current site probably does not have enough traffic or content depth for ads to matter, and ads would weaken the premium cozy tone. Start with support and digital goods because they can make the first small profit from a small audience.
 
 ## Opportunity Solution Tree
 
@@ -123,12 +118,6 @@ Opportunity: visitors like Konjed but cannot act.
 - Solution: support CTA.
 - Experiment: add Ko-fi link and measure clicks/supports for 2 weeks.
 - Experiment: test copy variants: "Support Konjed" vs "Buy Konjed a treat" vs "Help make more photo stories."
-
-Opportunity: visitors may want useful cat setup recommendations.
-
-- Solution: "Konjed's Cozy Kit" affiliate page.
-- Experiment: launch with 6 product categories and no more than 2 recommendations per category.
-- Experiment: track outbound clicks by category before expanding.
 
 Opportunity: original photos can become low-cost digital goods.
 
@@ -145,17 +134,16 @@ Opportunity: existing SEO is broad but shallow.
 Opportunity: visual content can travel better than the website.
 
 - Solution: Pinterest and short video distribution.
-- Experiment: create 10 Pinterest pins from existing photos linking to the gallery, kit, and wallpaper page.
+- Experiment: create 10 Pinterest pins from existing photos linking to the gallery and wallpaper page.
 - Experiment: create 5 short videos or photo-motion posts and link back to the site.
 
 ## Assumptions To Test
 
 - People who enjoy Konjed will click a support CTA.
 - British Shorthair visitors are more valuable than generic cat visitors.
-- Product recommendations from a real pet profile convert better than generic affiliate lists.
 - Wallpapers or small digital goods can create first revenue faster than physical merch.
 - Pinterest and short-form social can provide low-cost distribution for visual content.
-- The Tehran angle adds distinctiveness rather than confusing the audience.
+- The Dubai angle adds distinctiveness rather than confusing the audience.
 
 Riskiest assumption:
 
@@ -163,7 +151,7 @@ The audience will care enough about Konjed specifically to take any commercial a
 
 Cheapest test:
 
-Add one support CTA, one email/social capture prompt, and one small digital product or affiliate kit page. Measure clicks and revenue before building a larger shop.
+Add one support CTA, one email/social capture prompt, and one small digital product page. Measure clicks and revenue before building a larger shop.
 
 ## Implementation Direction
 
@@ -171,11 +159,9 @@ Suggested first implementation phase:
 
 - Add a `commercialLinks` or `monetization` config file for external links, labels, and disclosure text.
 - Add a lightweight support CTA section near the gallery and footer.
-- Add a clear affiliate/support disclosure page or section.
-- Add a `/kit` route or homepage section for "Konjed's Cozy Kit" with categories and placeholders until affiliate links are ready.
 - Add a `/wallpapers` or `/shop` route for a first digital product, initially linking to Ko-fi/Gumroad once the product exists.
 - Add analytics for CTA clicks and outbound links before optimizing.
-- Add privacy, contact, and disclosure pages before AdSense or serious affiliate rollout.
+- Add privacy and contact pages before AdSense.
 
 Implemented MVP as of 2026-05-07:
 
@@ -192,8 +178,7 @@ Suggested first content phase:
 - "British Shorthair Cat Personality: Calm Home Moments With Konjed"
 - "Indoor Cat Photo Ideas From Konjed's Favorite Spots"
 - "Cozy Cat Window Setup: What Konjed Uses and Loves"
-- "British Shorthair Gallery: A Cream Cat Photo Story From Tehran"
-- "Konjed's Cozy Cat Kit: Rugs, Toys, Brushes, and Home Comforts"
+- "British Shorthair Gallery: A Cream Cat Photo Story From Dubai"
 
 ## Revenue Options Ranked
 
@@ -211,32 +196,25 @@ Suggested first content phase:
 - Can be priced very low.
 - Needs basic product packaging and payment link.
 
-3. Affiliate kit page
-
-- Strong fit if recommendations are real and specific.
-- Amazon pet product rates are not high, so this needs traffic or higher-value products.
-- Must include clear disclosures.
-- Avoid thin "best products" content.
-
-4. Pinterest distribution
+3. Pinterest distribution
 
 - Strong fit for visual assets.
-- Can send traffic to gallery, kit, and wallpaper pages.
-- Needs original pins and moderation, not repetitive affiliate spam.
+- Can send traffic to gallery and wallpaper pages.
+- Needs original pins and moderation.
 
-5. Print-on-demand merch
+4. Print-on-demand merch
 
 - Medium fit.
 - No inventory through Printful, but margins can be thin and product design matters.
 - Best after proving that people want Konjed-branded items.
 
-6. AdSense
+5. AdSense
 
 - Weak for first revenue.
 - Better after adding enough original content and traffic.
 - Requires policy readiness and a more complete site.
 
-7. YouTube monetization
+6. YouTube monetization
 
 - Long-term optional path.
 - High threshold for ad revenue.
@@ -247,11 +225,9 @@ Suggested first content phase:
 Keep the product charming and specific. Avoid generic creator-commerce language. Good copy should feel like:
 
 - "Support Konjed's next photo story."
-- "Konjed's cozy kit."
 - "A tiny wallpaper pack for calm screens."
-- "Things Konjed actually uses, approves, or dramatically ignores."
 
-Avoid making the site feel like an affiliate farm. Monetization should feel like a natural extension of the story.
+Monetization should feel like a natural extension of the story.
 
 ## Set Aside For Later
 

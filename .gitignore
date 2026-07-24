@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+/.pnpm-store
 /.pnp
 .pnp.*
 .yarn/*
@@ -39,3 +40,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# payload local database
+payload.db
+payload.db-*
+
+# caveman local scratch/output and installed token-reduction skills
+.caveman/
+caveman-output/
+/.agents/skills/cavecrew/
+/.agents/skills/caveman*/

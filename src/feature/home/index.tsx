@@ -5,17 +5,20 @@ import { HeroSection } from "./components/Hero";
 import { SignatureSection } from "./components/Sigature";
 import { SeoStorySection } from "./components/Story";
 import { SupportSection } from "./components/Support";
+import type { SiteCopy } from "@/src/lib/localized-content";
 
-export const HomePage = () => {
+export const HomePage = ({ copy }: { copy: SiteCopy }) => {
+  const homeCopy = copy.home;
+
   return (
     <>
-      <HeroSection />
-      <AboutSection />
-      <SignatureSection />
-      <GallerySection />
-      <SupportSection />
-      <SeoStorySection />
-      <FunFactsSection />
+      <HeroSection copy={homeCopy.hero} />
+      <AboutSection copy={homeCopy.about} />
+      <SignatureSection copy={homeCopy.signature} />
+      <GallerySection copy={homeCopy.gallery} />
+      <SupportSection copy={homeCopy.support} />
+      <SeoStorySection copy={homeCopy.story} />
+      <FunFactsSection copy={homeCopy.facts} />
     </>
   );
 };

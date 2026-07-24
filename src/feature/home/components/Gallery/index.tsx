@@ -1,13 +1,30 @@
 "use client";
 
-import { galleryImages } from "@/src/constants";
 import Image from "next/image";
 import { useState } from "react";
 
 const visibleSlideOffsets = [-1, 0, 1, 2, 3, 4];
 
-export function GallerySection() {
+type GalleryCopy = {
+  eyebrow: string;
+  images: readonly {
+    alt: string;
+    caption: string;
+    src: string;
+  }[];
+  next: string;
+  previous: string;
+  show: string;
+  title: string;
+};
+
+export function GallerySection({
+  copy,
+}: {
+  copy: GalleryCopy;
+}) {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const galleryImages = copy.images;
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % galleryImages.length);
@@ -24,16 +41,16 @@ export function GallerySection() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-col gap-5 px-5 sm:px-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="section-eyebrow mb-4">Gallery</p>
+            <p className="section-eyebrow mb-4">{copy.eyebrow}</p>
             <h2 className="text-4xl font-bold text-foreground text-balance md:text-5xl">
-              Favorite Moments
+              {copy.title}
             </h2>
           </div>
           <div className="flex items-center gap-3 md:self-start">
             <button
               onClick={prevSlide}
               className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-2xl leading-none text-foreground shadow-sm transition hover:-translate-x-0.5 hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-              aria-label="Previous slide"
+              aria-label={copy.previous}
             >
               <span aria-hidden="true">&lsaquo;</span>
             </button>
@@ -41,7 +58,7 @@ export function GallerySection() {
             <button
               onClick={nextSlide}
               className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-2xl leading-none text-foreground shadow-sm transition hover:translate-x-0.5 hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-              aria-label="Next slide"
+              aria-label={copy.next}
             >
               <span aria-hidden="true">&rsaquo;</span>
             </button>
@@ -67,7 +84,7 @@ export function GallerySection() {
                       : "w-[32vw] opacity-70 hover:opacity-90 sm:w-[120px]"
                   }`}
                   aria-current={isActive ? "true" : undefined}
-                  aria-label={`Show ${image.caption}`}
+                  aria-label={`${copy.show}: ${image.caption}`}
                 >
                   <Image
                     src={image.src}

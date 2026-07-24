@@ -1,79 +1,91 @@
-import { absoluteUrl, seoKeywords, siteConfig } from "@/src/lib/site";
+import { absoluteUrl, siteConfig } from "@/src/lib/site";
 import { Footer } from "../Footer";
 import { Header } from "../Header";
-import { faqs, galleryImages } from "@/src/constants";
+import {
+  localeLanguageTags,
+  type Locale,
+} from "@/src/lib/i18n";
+import type { SiteCopy } from "@/src/lib/localized-content";
 
 type LayoutProps = {
   children: React.ReactNode;
+  copy: SiteCopy;
+  locale: Locale;
 };
 
-const structuredData = [
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": absoluteUrl("/#website"),
-    name: siteConfig.name,
-    url: absoluteUrl("/"),
-    description: siteConfig.description,
-    inLanguage: "en",
-    keywords: seoKeywords.join(", "),
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "@id": absoluteUrl("/#profile"),
-    url: absoluteUrl("/"),
-    name: siteConfig.title,
-    headline: "Konjed, a cream British Shorthair cat from Tehran",
-    description: siteConfig.description,
-    inLanguage: "en",
-    isPartOf: { "@id": absoluteUrl("/#website") },
-    primaryImageOfPage: {
-      "@type": "ImageObject",
-      url: absoluteUrl(siteConfig.ogImage),
-      caption: "Konjed the cream British Shorthair cat",
-    },
-    about: {
-      "@type": "Thing",
-      name: "Konjed",
-      description:
-        "A cream British Shorthair cat in Tehran, Iran, featured through cozy photography and calm pet stories.",
-      additionalType: "https://en.wikipedia.org/wiki/British_Shorthair",
-      sameAs: ["https://en.wikipedia.org/wiki/British_Shorthair"],
-    },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "ImageGallery",
-    "@id": absoluteUrl("/#gallery"),
-    name: "Konjed British Shorthair Cat Photo Gallery",
-    description:
-      "Cozy cat photography of Konjed, a cream British Shorthair cat from Tehran.",
-    url: absoluteUrl("/#gallery"),
-    inLanguage: "en",
-    associatedMedia: galleryImages.slice(0, 12).map((image) => ({
-      "@type": "ImageObject",
-      url: absoluteUrl(image.src),
-      name: image.caption,
-      caption: image.alt,
-    })),
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "@id": absoluteUrl("/#faq"),
-    mainEntity: faqs.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  },
-];
+function getStructuredData(locale: Locale, copy: SiteCopy) {
+  const galleryImages = copy.home.gallery.images;
+  const path = "/";
 
-export const Layout = ({ children }: LayoutProps) => {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": absoluteUrl(`${path}#website`),
+      name: siteConfig.name,
+      url: absoluteUrl(path),
+      description: copy.seo.description,
+      inLanguage: localeLanguageTags[locale],
+      keywords: copy.seo.keywords.join(", "),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "@id": absoluteUrl(`${path}#profile`),
+      url: absoluteUrl(path),
+      name: copy.seo.title,
+      headline: copy.home.hero.title,
+      description: copy.seo.description,
+      inLanguage: localeLanguageTags[locale],
+      isPartOf: { "@id": absoluteUrl(`${path}#website`) },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: absoluteUrl(siteConfig.ogImage),
+        caption: copy.home.hero.imageAlt,
+      },
+      about: {
+        "@type": "Thing",
+        name: "Konjed",
+        description: copy.home.about.body,
+        additionalType: "https://en.wikipedia.org/wiki/British_Shorthair",
+        sameAs: ["https://en.wikipedia.org/wiki/British_Shorthair"],
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ImageGallery",
+      "@id": absoluteUrl(`${path}#gallery`),
+      name: copy.home.gallery.title,
+      description: copy.seo.description,
+      url: absoluteUrl(`${path}#gallery`),
+      inLanguage: localeLanguageTags[locale],
+      associatedMedia: galleryImages.slice(0, 12).map((image) => ({
+        "@type": "ImageObject",
+        url: absoluteUrl(image.src),
+        name: image.caption,
+        caption: image.alt,
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": absoluteUrl(`${path}#faq`),
+      inLanguage: localeLanguageTags[locale],
+      mainEntity: copy.home.story.faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ];
+}
+
+export const Layout = ({ children, copy, locale }: LayoutProps) => {
+  const structuredData = getStructuredData(locale, copy);
+
   return (
     <main className="min-h-screen bg-background text-foreground font-sans">
       <script
@@ -82,9 +94,9 @@ export const Layout = ({ children }: LayoutProps) => {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <Header />
+      <Header copy={copy} locale={locale} />
       {children}
-      <Footer />
+      <Footer copy={copy.footer} />
     </main>
   );
 };

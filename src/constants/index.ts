@@ -57,7 +57,7 @@ const originalGalleryImages = [
   },
   {
     src: "/images/Konjed-images/IMG_6782.webp",
-    alt: "Konjed the Tehran cat watching from a window",
+    alt: "Konjed the Dubai cat watching from a window",
     caption: "Window watch",
   },
 ];
@@ -175,7 +175,7 @@ export const signatureMoments = [
   {
     title: "Window Regular",
     description:
-      "A calm Tehran cat observing city light, houseplants, and slow-moving days.",
+      "A calm Dubai cat observing city light, houseplants, and slow-moving days.",
   },
   {
     title: "Soft Presence",
@@ -194,7 +194,7 @@ export const funFacts = [
   {
     icon: "📍",
     title: "Location",
-    fact: "Tehran, Iran",
+    fact: "Dubai, UAE",
   },
   {
     icon: "👁️",
@@ -222,7 +222,7 @@ export const faqs = [
   {
     question: "What kind of cat is Konjed?",
     answer:
-      "Konjed is a cream British Shorthair cat living in Tehran, Iran, known here for calm photo stories, blue-green eyes, and cozy everyday moments.",
+      "Konjed is a cream British Shorthair cat living in Dubai, UAE, known here for calm photo stories, blue-green eyes, and cozy everyday moments.",
   },
   {
     question: "Is Konjed a British cat?",

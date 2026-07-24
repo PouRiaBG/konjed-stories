@@ -1,34 +1,32 @@
-import { funFacts } from "@/src/constants";
+type FactsCopy = {
+  items: { fact: string; title: string }[];
+  title: string;
+};
 
-export function FunFactsSection() {
+export function FunFactsSection({ copy }: { copy: FactsCopy }) {
   return (
-    <section id="shop" className="bg-card px-6 py-24">
-      <div className="mx-auto max-w-5xl">
-        <h2 className="mb-12 text-center text-4xl font-bold text-foreground text-balance">
-          Fun Facts About Konjed
+    <section id="profile-facts" className="bg-card px-5 py-20 sm:px-6">
+      <div className="mx-auto max-w-7xl">
+        <h2 className="mb-10 max-w-2xl text-4xl font-bold text-foreground text-balance">
+          {copy.title}
         </h2>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
-          {funFacts.map((item) => (
+        <div className="grid grid-cols-1 border-y border-border md:grid-cols-3">
+          {copy.items.map((item, index) => (
             <div
               key={item.title}
-              className={`flex min-h-47.5 cursor-default flex-col items-center justify-center rounded-lg bg-background/70 p-5 text-center shadow-sm transition-all hover:-translate-y-1 hover:bg-background hover:shadow-lg sm:min-h-[220px] sm:p-8 ${
-                item.featured
-                  ? "border-2 border-border"
-                  : "border border-transparent"
-              }`}
+              className="grid min-h-32 grid-cols-[3rem_minmax(0,1fr)] gap-4 border-b border-border py-6 md:border-b-0 md:border-r md:px-6 md:last:border-r-0"
             >
-              <span
-                aria-hidden="true"
-                className="mb-8 block text-5xl leading-none sm:text-6xl"
-              >
-                {item.icon}
+              <span className="text-sm font-bold text-accent">
+                {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mb-3 text-xl font-bold text-foreground sm:text-2xl">
-                {item.title}
-              </h3>
-              <p className="text-lg leading-snug text-muted-foreground sm:text-xl">
-                {item.fact}
-              </p>
+              <div>
+                <h3 className="text-base font-bold text-foreground">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-base leading-7 text-muted-foreground">
+                  {item.fact}
+                </p>
+              </div>
             </div>
           ))}
         </div>
