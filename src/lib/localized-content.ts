@@ -1,7 +1,7 @@
 import type { Locale } from "./i18n";
 import { getLocalizedGalleryImages } from "./localized-gallery";
 
-export const localizedContent = {
+const localizedContent = {
   ar: {
     footer: {
       brand: "Konjed Stories",
