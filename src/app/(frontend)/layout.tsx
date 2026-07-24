@@ -5,7 +5,7 @@ import { Layout } from "@/src/components/Layout";
 import { localeDirections, localeLanguageTags } from "@/src/lib/i18n";
 import { getRequestLocale } from "@/src/lib/request-locale";
 import { absoluteUrl, seoKeywords, siteConfig } from "@/src/lib/site";
-import { getSiteContent } from "@/src/local-apis/getSiteContent";
+import { getHomePageContent } from "@/src/local-apis/getHomePageContent";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -91,7 +91,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const locale = await getRequestLocale();
-  const copy = await getSiteContent(locale);
+  const copy = await getHomePageContent(locale);
 
   return (
     <html

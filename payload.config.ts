@@ -4,7 +4,8 @@ import { buildConfig } from "payload";
 import { fileURLToPath } from "url";
 
 import { Users } from "./src/collections/Users";
-import { SiteContent } from "./src/globals/SiteContent";
+import { HomePage } from "./src/globals/HomePage";
+import { Support } from "./src/globals/Support";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -30,7 +31,7 @@ export default buildConfig({
     user: Users.slug,
   },
   collections: [Users],
-  globals: [SiteContent],
+  globals: [HomePage, Support],
   db: sqliteAdapter({
     client: {
       url: databaseUrl || `file:${path.resolve(dirname, "payload.db")}`,

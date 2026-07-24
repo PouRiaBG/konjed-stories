@@ -6,7 +6,7 @@ import {
   isLocale,
 } from "./i18n";
 import { getLocalizedGalleryImages } from "./localized-gallery";
-import { getCopy, isSiteCopy } from "./localized-content";
+import { getCopy } from "./localized-content";
 
 assert.equal(isLocale("zh"), true);
 assert.equal(isLocale("fr"), false);
@@ -42,24 +42,6 @@ assert.equal(detectLocale({ acceptLanguage: "fr-FR,fr;q=0.9" }), "en");
 
 assert.equal(getCopy("ar").language.label, "اللغة");
 assert.equal(getCopy("zh").language.label, "语言");
-assert.equal(isSiteCopy(getCopy("zh"), "zh"), true);
-assert.equal(isSiteCopy({}, "en"), false);
-assert.equal(
-  isSiteCopy(
-    {
-      ...getCopy("en"),
-      home: {
-        ...getCopy("en").home,
-        gallery: {
-          ...getCopy("en").home.gallery,
-          images: [],
-        },
-      },
-    },
-    "en",
-  ),
-  false,
-);
 
 const arabicGalleryImages = getLocalizedGalleryImages("ar");
 const chineseGalleryImages = getLocalizedGalleryImages("zh");

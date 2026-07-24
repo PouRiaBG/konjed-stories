@@ -16,6 +16,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Keep client components as small and low in the tree as possible. Add `"use client"` only to files that need browser state, events, or browser APIs.
 - Put API route handlers in `src/app/api/<capability>/route.ts`. Keep validation and request/response mapping there, and keep UI/business components out of `src/app/api`.
 - Keep Payload configuration in `payload.config.ts`, Payload route mounting in `src/app/(payload)/`, and Payload collection schemas in `src/collections/`.
+- Model editable page content as one structured Payload global per page or site area in `src/globals/` (for example, `HomePage.ts` and `Support.ts`). Use typed fields such as `text`, `textarea`, `upload`, `relationship`, `group`, and `array`, with field-level localization where needed. Do not store an entire page or site content model in a `json` field.
 - Treat `src/app/(payload)/admin/importMap.js` as Payload-generated admin wiring. Do not hand-edit it for ordinary feature work.
 - Do not call Payload directly from feature components. Fetch public CMS data through small server-side wrappers in `src/local-apis/`; those wrappers should import config from `@payload-config`, initialize with `await getPayload({ config })`, use explicit locale/depth, return narrowed UI data, and export `Awaited<ReturnType<typeof getX>>` types.
 - Public submissions must be moderated before display. For fan-facing features, write pending records through a route handler and only render approved records publicly.

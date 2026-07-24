@@ -86,10 +86,12 @@ export interface Config {
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'ar' | 'zh') | ('en' | 'ar' | 'zh')[];
   globals: {
-    'site-content': SiteContent;
+    'home-page': HomePage;
+    support: Support;
   };
   globalsSelect: {
-    'site-content': SiteContentSelect<false> | SiteContentSelect<true>;
+    'home-page': HomePageSelect<false> | HomePageSelect<true>;
+    support: SupportSelect<false> | SupportSelect<true>;
   };
   locale: 'en' | 'ar' | 'zh';
   widgets: {
@@ -276,34 +278,337 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Localized copy for the public home and support pages. Select a locale before editing.
+ * Localized home page, shared navigation, language selector, and footer content.
  *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-content".
+ * via the `definition` "home-page".
  */
-export interface SiteContent {
+export interface HomePage {
   id: number;
-  /**
-   * The complete localized content object. Missing or invalid content falls back to the bundled translation.
-   */
-  content:
-    | {
-        [k: string]: unknown;
-      }
-    | unknown[]
-    | string
-    | number
-    | boolean
-    | null;
+  navigation: {
+    home: string;
+    about: string;
+    gallery: string;
+    faq: string;
+    support: string;
+  };
+  languageSelector: {
+    label: string;
+    openMenu: string;
+    closeMenu: string;
+  };
+  footer: {
+    brand: string;
+    credit: string;
+  };
+  seo: {
+    title: string;
+    description: string;
+    keywords: {
+      keyword: string;
+      id?: string | null;
+    }[];
+  };
+  hero: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    subtitle: string;
+    imageAlt: string;
+    aboutCta: string;
+    galleryCta: string;
+    noteEyebrow: string;
+    noteText: string;
+    quickFacts: {
+      label: string;
+      value: string;
+      id?: string | null;
+    }[];
+  };
+  about: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    secondBody: string;
+    quote: string;
+    imageAlt: string;
+  };
+  facts: {
+    title: string;
+    items: {
+      title: string;
+      fact: string;
+      id?: string | null;
+    }[];
+  };
+  gallery: {
+    eyebrow: string;
+    title: string;
+    previous: string;
+    next: string;
+    show: string;
+    images: {
+      src: string;
+      alt: string;
+      caption: string;
+      id?: string | null;
+    }[];
+  };
+  signature: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    moments: {
+      title: string;
+      description: string;
+      id?: string | null;
+    }[];
+  };
+  story: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    seoNote: string;
+    faqs: {
+      question: string;
+      answer: string;
+      id?: string | null;
+    }[];
+  };
+  supportSection: {
+    title: string;
+    body: string;
+    supportCta: string;
+    galleryCta: string;
+    cardEyebrow: string;
+    cardTitle: string;
+    cardBody: string;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Localized support page content.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support".
+ */
+export interface Support {
+  id: number;
+  seo: {
+    title: string;
+    description: string;
+  };
+  hero: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    warning: string;
+  };
+  payment: {
+    heading: string;
+    tokenLabel: string;
+    networkLabel: string;
+    addressLabel: string;
+    disabledAddress: string;
+    copyLabel: string;
+    copiedLabel: string;
+    backHomeLabel: string;
+    networkNote: string;
+    noteSuffix: string;
+    missingAddress: string;
+  };
+  contact: {
+    eyebrow: string;
+    title: string;
+    body: string;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-content_select".
+ * via the `definition` "home-page_select".
  */
-export interface SiteContentSelect<T extends boolean = true> {
-  content?: T;
+export interface HomePageSelect<T extends boolean = true> {
+  navigation?:
+    | T
+    | {
+        home?: T;
+        about?: T;
+        gallery?: T;
+        faq?: T;
+        support?: T;
+      };
+  languageSelector?:
+    | T
+    | {
+        label?: T;
+        openMenu?: T;
+        closeMenu?: T;
+      };
+  footer?:
+    | T
+    | {
+        brand?: T;
+        credit?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        keywords?:
+          | T
+          | {
+              keyword?: T;
+              id?: T;
+            };
+      };
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        body?: T;
+        subtitle?: T;
+        imageAlt?: T;
+        aboutCta?: T;
+        galleryCta?: T;
+        noteEyebrow?: T;
+        noteText?: T;
+        quickFacts?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+      };
+  about?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        body?: T;
+        secondBody?: T;
+        quote?: T;
+        imageAlt?: T;
+      };
+  facts?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              fact?: T;
+              id?: T;
+            };
+      };
+  gallery?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        previous?: T;
+        next?: T;
+        show?: T;
+        images?:
+          | T
+          | {
+              src?: T;
+              alt?: T;
+              caption?: T;
+              id?: T;
+            };
+      };
+  signature?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        body?: T;
+        moments?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  story?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        body?: T;
+        seoNote?: T;
+        faqs?:
+          | T
+          | {
+              question?: T;
+              answer?: T;
+              id?: T;
+            };
+      };
+  supportSection?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        supportCta?: T;
+        galleryCta?: T;
+        cardEyebrow?: T;
+        cardTitle?: T;
+        cardBody?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support_select".
+ */
+export interface SupportSelect<T extends boolean = true> {
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        body?: T;
+        warning?: T;
+      };
+  payment?:
+    | T
+    | {
+        heading?: T;
+        tokenLabel?: T;
+        networkLabel?: T;
+        addressLabel?: T;
+        disabledAddress?: T;
+        copyLabel?: T;
+        copiedLabel?: T;
+        backHomeLabel?: T;
+        networkNote?: T;
+        noteSuffix?: T;
+        missingAddress?: T;
+      };
+  contact?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        body?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
