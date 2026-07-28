@@ -20,7 +20,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Treat `src/app/(payload)/admin/importMap.js` as Payload-generated admin wiring. Do not hand-edit it for ordinary feature work.
 - Do not call Payload directly from feature components. Fetch public CMS data through small server-side wrappers in `src/local-apis/`; those wrappers should import config from `@payload-config`, initialize with `await getPayload({ config })`, use explicit locale/depth, return narrowed UI data, and export `Awaited<ReturnType<typeof getX>>` types.
 - Public submissions must be moderated before display. For fan-facing features, write pending records through a route handler and only render approved records publicly.
-- The local SQLite Payload database is for development/demo only and must stay ignored. Production should use a durable database through `PAYLOAD_DATABASE_URL` and a real `PAYLOAD_SECRET`.
+- The local SQLite Payload database is for development/demo only and must stay ignored. Production should use a durable database through `APP_CONFIG_PAYLOAD_DATABASE_URL` and a real `APP_CONFIG_PAYLOAD_SECRET`.
 - Prefer the existing import style and aliases (`@/src/...`) when touching nearby files.
 
 # Caveman

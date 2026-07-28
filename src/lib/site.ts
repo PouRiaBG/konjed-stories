@@ -1,11 +1,8 @@
-function normalizeSiteUrl(url: string) {
-  return url.replace(/\/$/, "");
-}
+import "server-only";
 
-const configuredSiteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+import { SERVER_URL } from "./env";
 
-const siteUrl = normalizeSiteUrl(configuredSiteUrl);
+const siteUrl = SERVER_URL || "http://localhost:3000";
 
 export function absoluteUrl(path = "/") {
   if (/^https?:\/\//.test(path)) {

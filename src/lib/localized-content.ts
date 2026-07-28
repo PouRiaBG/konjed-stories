@@ -162,7 +162,7 @@ const localizedContent = {
       disabledAddress: "سيتم إضافة عنوان USDT على BNB قبل الإطلاق",
       eyebrow: "دعم بالعملات الرقمية",
       missingAddress:
-        "أضف NEXT_PUBLIC_USDT_BNB_ADDRESS قبل نشر صفحة الدعم للعامة.",
+        "أضف APP_CONFIG_USDT_BNB_ADDRESS قبل نشر صفحة الدعم للعامة.",
       network: "الشبكة",
       networkNote:
         "أرسل USDT فقط على شبكة BNB Smart Chain / BEP20. إرسال عملة أو شبكة أخرى قد يؤدي إلى فقدان الأموال.",
@@ -336,7 +336,7 @@ const localizedContent = {
       disabledAddress: "BNB 网络上的 USDT 地址将在上线前添加",
       eyebrow: "加密货币支持",
       missingAddress:
-        "公开发布支持页面前，请添加 NEXT_PUBLIC_USDT_BNB_ADDRESS。",
+        "公开发布支持页面前，请添加 APP_CONFIG_USDT_BNB_ADDRESS。",
       network: "网络",
       networkNote:
         "请仅通过 BNB Smart Chain / BEP20 发送 USDT。使用其他代币或网络可能造成资金损失。",
@@ -514,7 +514,7 @@ const localizedContent = {
       disabledAddress: "USDT on BNB address will be added before launch",
       eyebrow: "Crypto support",
       missingAddress:
-        "Add `NEXT_PUBLIC_USDT_BNB_ADDRESS` before deploying this support page publicly.",
+        "Add `APP_CONFIG_USDT_BNB_ADDRESS` before deploying this support page publicly.",
       network: "Network",
       networkNote:
         "Only send USDT on BNB Smart Chain / BEP20. Sending another token or network may lose funds.",

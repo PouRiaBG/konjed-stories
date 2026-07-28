@@ -1,3 +1,5 @@
+export const SUPPORT_PATH = "/support";
+
 const newGalleryImages = [
   {
     src: "/images/Konjed-images/IMG_5171.webp",

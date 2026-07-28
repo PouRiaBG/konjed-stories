@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { supportConfig } from "../../../../lib/support";
+import { SUPPORT_PATH } from "@/src/constants";
 
 type SupportCopy = {
   body: string;
@@ -29,7 +29,7 @@ export function SupportSection({
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
-              href={supportConfig.href}
+              href={SUPPORT_PATH}
               className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-5 text-sm font-bold text-accent-foreground shadow-sm transition hover:bg-foreground"
             >
               {copy.supportCta}

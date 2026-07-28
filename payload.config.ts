@@ -6,22 +6,17 @@ import { fileURLToPath } from "url";
 import { Users } from "./src/collections/Users";
 import { HomePage } from "./src/globals/HomePage";
 import { Support } from "./src/globals/Support";
+import {
+  assertProductionEnvironment,
+  DATABASE_URL,
+  PAYLOAD_SECRET,
+  SERVER_URL,
+} from "./src/lib/env";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
-const isProductionRuntime =
-  process.env.NODE_ENV === "production" &&
-  process.env.NEXT_PHASE !== "phase-production-build";
-const databaseUrl = process.env.PAYLOAD_DATABASE_URL;
-const payloadSecret = process.env.PAYLOAD_SECRET;
 
-if (isProductionRuntime && !databaseUrl) {
-  throw new Error("PAYLOAD_DATABASE_URL is required in production.");
-}
-
-if (isProductionRuntime && !payloadSecret) {
-  throw new Error("PAYLOAD_SECRET is required in production.");
-}
+assertProductionEnvironment();
 
 export default buildConfig({
   admin: {
@@ -34,10 +29,11 @@ export default buildConfig({
   globals: [HomePage, Support],
   db: sqliteAdapter({
     client: {
-      url: databaseUrl || `file:${path.resolve(dirname, "payload.db")}`,
+      url: DATABASE_URL || `file:${path.resolve(dirname, "payload.db")}`,
     },
   }),
-  secret: payloadSecret || "development-only-secret",
+  secret: PAYLOAD_SECRET || "development-only-secret",
+  serverURL: SERVER_URL,
   localization: {
     defaultLocale: "en",
     fallback: true,

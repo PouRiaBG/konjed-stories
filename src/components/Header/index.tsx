@@ -11,7 +11,7 @@ import {
   type Locale,
 } from "@/src/lib/i18n";
 import type { SiteCopy } from "@/src/lib/localized-content";
-import { supportConfig } from "../../lib/support";
+import { SUPPORT_PATH } from "@/src/constants";
 
 const localeShortLabels: Record<Locale, string> = {
   ar: "عربي",
@@ -103,7 +103,7 @@ export function Header({
           ))}
         </div>
         <Link
-          href={supportConfig.href}
+          href={SUPPORT_PATH}
           className="hidden rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground shadow-sm transition hover:bg-foreground md:inline-flex"
         >
           {copy.nav.support}
@@ -188,7 +188,7 @@ export function Header({
               </li>
               <li>
                 <Link
-                  href={supportConfig.href}
+                  href={SUPPORT_PATH}
                   className="mt-1 block rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-accent-foreground transition hover:bg-foreground"
                   onClick={() => setIsMenuOpen(false)}
                 >

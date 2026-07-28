@@ -168,7 +168,7 @@ Implemented MVP as of 2026-05-07:
 - Added a warm homepage `Support Konjed` section after the gallery.
 - Added a dedicated `/support` page for crypto support instructions.
 - Added `app/_lib/support.ts` as the support configuration source.
-- The USDT BNB Smart Chain / BEP20 address is read from `NEXT_PUBLIC_USDT_BNB_ADDRESS`.
+- The USDT BNB Smart Chain / BEP20 address is read from `APP_CONFIG_USDT_BNB_ADDRESS`.
 - If the address is not set, the support page shows a clear pre-launch placeholder and disables the copy button.
 - Before deploying the support flow publicly, configure the real wallet address and re-run visual checks.
 
