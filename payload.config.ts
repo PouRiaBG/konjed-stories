@@ -6,6 +6,7 @@ import { fileURLToPath } from "url";
 import { Users } from "./src/collections/Users";
 import { HomePage } from "./src/globals/HomePage";
 import { Support } from "./src/globals/Support";
+import { migrations } from "./src/migrations";
 import {
   assertProductionEnvironment,
   DATABASE_URL,
@@ -31,6 +32,7 @@ export default buildConfig({
     client: {
       url: DATABASE_URL || `file:${path.resolve(dirname, "payload.db")}`,
     },
+    prodMigrations: migrations,
   }),
   secret: PAYLOAD_SECRET || "development-only-secret",
   serverURL: SERVER_URL,
