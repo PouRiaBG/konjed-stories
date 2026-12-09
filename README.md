@@ -4,7 +4,8 @@ A Next.js site for Konjed, a cream British Shorthair cat from Dubai.
 
 ## Getting Started
 
-Install dependencies and run the local development server:
+Use Node.js 24.22.3 or later on the Node 24 release line. Install
+dependencies and run the local development server:
 
 ```bash
 pnpm install
@@ -42,9 +43,11 @@ APP_CONFIG_SITE_URL=https://your-domain.example pnpm build
 
 ## Coolify environment
 
-Copy the names from `.env.example` into Coolify. The database URL, Payload
-secret, and site URL are required at runtime in production. The USDT address is
-optional, but the public support page remains disabled until it is set.
+Use Node.js 24.22.3 or later on the Node 24 release line for both the
+Coolify build and runtime. Copy the names from `.env.example` into Coolify.
+The database URL, Payload secret, and site URL are required at runtime in
+production. The USDT address is optional, but the public support page remains
+disabled until it is set.
 Keep `APP_CONFIG_SITE_URL` available during both build and runtime so generated
 metadata uses the production domain. The database URL and Payload secret can be
 runtime-only unless migrations run as part of the Coolify build; in that case,
@@ -55,6 +58,11 @@ For the current SQLite adapter, use a URL such as
 Coolify. Without a persistent mount, redeployments can lose Payload users,
 content, and migration state. Generate the Payload secret once (for example,
 with `openssl rand -base64 48`) and keep the same value across deployments.
+
+When upgrading from Payload 3.86, back up the persistent SQLite database and
+run `pnpm payload:migrate` with the production environment before starting
+the new application. The migration adds the password-reset throttling field
+to the users table.
 
 ## Scripts
 
